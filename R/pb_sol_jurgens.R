@@ -9,7 +9,7 @@
 #' @param ph pH
 #' @param dic Dissolved inorganic carbon, in mg C/L.
 #' @param phosphate Orthophosphate, in mg P/L.
-#' @param phase Equilibrium phase.
+#' @param phase Equilibrium phase (currently unused; retained for API compatibility, as the Jurgens phase assemblage is fixed internally).
 #' @param element An element to return the equilibrium concentration of.
 #' @param eq_phase_components Additional equilibrium phase components, passed to
 #' `tidyphreeqc::phr_input_section` as a list.
@@ -25,6 +25,7 @@
 #' `leadsol`
 #' @param  print Choose whether to print the input file ("input"), the full output ("output"), or the selected output.
 #' Default is the latter.
+#' @param temp Solution temperature in degrees C (default 25); also applied as `-tempk` in `SOLID_SOLUTIONS`.
 #' @param ... Arguments passed on to `tidyphreeqc::phr_input_section()` as solution phase
 #' components. Concentrations should be expressed in mmol/kgw.
 #'
@@ -54,6 +55,7 @@ pb_sol_jurgens <- function(
   buffer = "NaOH",
   db = phreeqc::Amm.dat,
   print = NULL,
+  temp = 25,
   ...
 ) {
 
@@ -85,7 +87,7 @@ pb_sol_jurgens <- function(
       "C(4)" = if(is.numeric(dic)) dic / chemr::mass("C") else dic,
       "P" = phosphate / chemr::mass("P"),
       "pe" = 4,
-      "temp" = 25,
+      "temp" = temp,
       "redox" = "pe",
       "units" = "mmol/kgw",
       "density" = 1,
@@ -141,7 +143,7 @@ pb_sol_jurgens <- function(
       "Carbonate",
       "-comp1" =  "Cerussite 0",
       "-comp2" =  "Calcite 0",
-      "-tempk" =  "298.15",
+      "-tempk" =  as.character(temp + 273.15),
       "-Gugg_nondim" =  "2.94 0"
     )
   )

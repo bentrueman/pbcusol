@@ -26,6 +26,7 @@ eq_sol_wham(
   db = pbcu2sol,
   max_iter = 3,
   print = NULL,
+  temp = 25,
   ...
 )
 
@@ -77,6 +78,8 @@ area of the humic acid molecules.}
 
 \item{print}{Choose whether to print the input file ("input"), the full output ("output"), or the selected output.
 Default is the latter.}
+
+\item{temp}{Solution temperature in degrees C (default 25).}
 
 \item{...}{Arguments passed on to \code{tidyphreeqc::phr_input_section()} as solution phase
 components. Concentrations should be expressed in mmol/kgw.}

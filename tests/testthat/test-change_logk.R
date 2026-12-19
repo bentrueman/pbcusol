@@ -42,3 +42,19 @@ test_that("change_logk() informs when equation not found in database", {
     regexp = "not found in database"
   )
 })
+
+test_that("change_logk() preserves trailing # comments on log_k lines", {
+  db_custom <- c(
+    "PbCO3 = CO3-2 + Pb+2",
+    "        log_k           -13.13 # Schock et al.",
+    "PbSO4 = SO4-2 + Pb+2",
+    "        log_k           -7.79#no-space"
+  )
+  out <- change_logk(
+    db = db_custom,
+    eqn = c("PbCO3 = CO3-2 + Pb+2", "PbSO4 = SO4-2 + Pb+2"),
+    logk = c(-13.20, -7.85)
+  )
+  expect_equal(out[2], "        log_k           -13.2 # Schock et al.")
+  expect_equal(out[4], "        log_k           -7.85#no-space")
+})

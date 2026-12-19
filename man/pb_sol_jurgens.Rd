@@ -20,6 +20,7 @@ pb_sol_jurgens(
   buffer = "NaOH",
   db = phreeqc::Amm.dat,
   print = NULL,
+  temp = 25,
   ...
 )
 }
@@ -32,7 +33,7 @@ pb_sol_jurgens(
 
 \item{phosphate}{Orthophosphate, in mg P/L.}
 
-\item{phase}{Equilibrium phase.}
+\item{phase}{Equilibrium phase (currently unused; retained for API compatibility, as the Jurgens phase assemblage is fixed internally).}
 
 \item{element}{An element to return the equilibrium concentration of.}
 
@@ -58,6 +59,8 @@ pb_sol_jurgens(
 
 \item{print}{Choose whether to print the input file ("input"), the full output ("output"), or the selected output.
 Default is the latter.}
+
+\item{temp}{Solution temperature in degrees C (default 25); also applied as \code{-tempk} in \code{SOLID_SOLUTIONS}.}
 
 \item{...}{Arguments passed on to \code{tidyphreeqc::phr_input_section()} as solution phase
 components. Concentrations should be expressed in mmol/kgw.}
