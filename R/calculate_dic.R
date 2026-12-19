@@ -3,9 +3,9 @@
 #'
 #' @param ph A vector of pH values.
 #' @param alkalinity A vector of alkalinities, in mg CaCO3/L
-#' @param temperature Water tempterature in degress C
+#' @param temperature Water temperature in degrees C. Ignored by `method = "a"` (which emits a warning when any non-NA value differs from 25 C); used by `method = "b"`.
 #' @param method Either "a" or "b". Method "a", the default, is described in https://doi.org/10.1002/j.1551-8833.1980.tb04616.x, and it
-#' applies at 25 degrees C only. Method "b" uses PHREEQC and incorporates temperature as a variable, but it may not converge.
+#' applies at 25 degrees C and zero ionic strength only. Method "b" uses PHREEQC and incorporates temperature and ionic strength, but it may not converge.
 #'
 #' @return A numeric vector of dissolved inorganic carbon concentrations, in mg C/L.
 #' @export
@@ -15,7 +15,16 @@
 calculate_dic <- function(ph, alkalinity, temperature = 25, method = "a") {
 
   if (method %in% c("a", "b")) {
-    if (method == "a") dic <- use_method_a(ph, alkalinity)
+    if (method == "a") {
+      if (any(!is.na(temperature) & temperature != 25)) {
+        warning(
+          "method = 'a' assumes 25 C and zero ionic strength; ignoring supplied temperature. ",
+          "Use method = 'b' for temperature- and ionic-strength-adjusted DIC.",
+          call. = FALSE
+        )
+      }
+      dic <- use_method_a(ph, alkalinity)
+    }
     if (method == "b") dic <- use_method_b(ph, alkalinity, temperature)
   } else
     stop("method must be either 'a' or 'b'")

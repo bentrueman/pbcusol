@@ -28,3 +28,8 @@ test_that("calculate_dic() returns an error when pH or temperature are NA (metho
   expect_error(calculate_dic(c(9, 10), c(12, 19), c(NA, 20), method = "b"))
 })
 
+test_that("calculate_dic() warns when non-25 C temperature is passed to method a", {
+  expect_warning(calculate_dic(6.5, 50, temperature = 5, method = "a"), "25 C")
+  expect_silent(calculate_dic(6.5, 50, temperature = 25, method = "a"))
+})
+

@@ -11,10 +11,10 @@ calculate_dic(ph, alkalinity, temperature = 25, method = "a")
 
 \item{alkalinity}{A vector of alkalinities, in mg CaCO3/L}
 
-\item{temperature}{Water tempterature in degress C}
+\item{temperature}{Water temperature in degrees C. Ignored by \code{method = "a"} (which emits a warning when any non-NA value differs from 25 C); used by \code{method = "b"}.}
 
 \item{method}{Either "a" or "b". Method "a", the default, is described in https://doi.org/10.1002/j.1551-8833.1980.tb04616.x, and it
-applies at 25 degrees C only. Method "b" uses PHREEQC and incorporates temperature as a variable, but it may not converge.}
+applies at 25 degrees C and zero ionic strength only. Method "b" uses PHREEQC and incorporates temperature and ionic strength, but it may not converge.}
 }
 \value{
 A numeric vector of dissolved inorganic carbon concentrations, in mg C/L.

@@ -23,6 +23,7 @@ eq_sol_fixed(
   buffer = "NaOH",
   db = pbcu2sol,
   print = NULL,
+  temp = 25,
   ...
 )
 
@@ -67,6 +68,8 @@ cu_sol_fixed(..., element = "Cu")
 
 \item{print}{Choose whether to print the input file ("input"), the full output ("output"), or the selected output.
 Default is the latter.}
+
+\item{temp}{Solution temperature in degrees C (default 25).}
 
 \item{...}{Arguments passed on to \code{tidyphreeqc::phr_input_section()} as solution phase
 components. Concentrations should be expressed in mmol/kgw.}

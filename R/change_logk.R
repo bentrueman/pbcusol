@@ -23,12 +23,22 @@ change_logk <- function(db = pbcu2sol, eqn, logk) {
   for(i in index) {
     # rowids of log_ks to replace
     log_k_index <- which(str_detect(db, eqn_rx[i])) + 1
-    # extract log_ks to replace:
-    log_k_old <- db[log_k_index]
-    # modify them:
-    log_k_new <- str_replace(log_k_old, "[^\\s]+$", as.character(logk[i]))
-    # replace old with new
-    db[log_k_index] <- log_k_new
+    if (length(log_k_index) > 0) {
+      # extract log_ks to replace:
+      log_k_old <- db[log_k_index]
+      # replace only the numeric token after log_k, preserving trailing # comments:
+      log_k_prefix <- stringr::str_extract(log_k_old, "^\\s*log_k\\s+")
+      log_k_suffix <- str_replace(log_k_old, "^\\s*log_k\\s+[^\\s#]+", "")
+      is_logk_line <- !is.na(log_k_prefix)
+      log_k_new <- log_k_old
+      log_k_new[is_logk_line] <- paste0(
+        log_k_prefix[is_logk_line],
+        as.character(logk[i]),
+        log_k_suffix[is_logk_line]
+      )
+      # replace old with new
+      db[log_k_index] <- log_k_new
+    }
 
     index_length[i] <- length(log_k_index)
   }

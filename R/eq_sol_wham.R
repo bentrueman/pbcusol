@@ -33,6 +33,7 @@
 #' @param max_iter Maximum iterations allowed for convergence of ionic strength.
 #' @param  print Choose whether to print the input file ("input"), the full output ("output"), or the selected output.
 #' Default is the latter.
+#' @param temp Solution temperature in degrees C (default 25).
 #' @param ... Arguments passed on to `tidyphreeqc::phr_input_section()` as solution phase
 #' components. Concentrations should be expressed in mmol/kgw.
 #'
@@ -66,6 +67,7 @@ eq_sol_wham <- function(
   db = pbcu2sol,
   max_iter = 3,
   print = NULL,
+  temp = 25,
   ...
 ) {
 
@@ -107,7 +109,7 @@ eq_sol_wham <- function(
       "C(4)" = if(is.numeric(dic)) dic / chemr::mass("C") else dic,
       "P" = phosphate / chemr::mass("P"),
       "pe" = pe,
-      "temp" = 25,
+      "temp" = temp,
       "redox" = "pe",
       "units" = "mmol/kgw",
       "density" = 1,
@@ -241,11 +243,11 @@ eq_sol_wham <- function(
   mu_old <- mu_is
   mu_new <- next_iter$mu
 
-  print_is_null <- if(mu_new - mu_old < 1e-5 | mass_ha == 0) next_iter else{
+  print_is_null <- if(abs(mu_new - mu_old) <= 1e-5 | mass_ha == 0) next_iter else{
 
     counter <- 1
 
-    while(mu_new - mu_old > 1e-5 & counter <= max_iter) {
+    while(abs(mu_new - mu_old) > 1e-5 & counter <= max_iter) {
 
       counter <- counter + 1                              # add one to iteration counter
       next_iter <- pb_sol_wham_iter(mu_guess = mu_new)    # use updated mu to run calculation

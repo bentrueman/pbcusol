@@ -26,6 +26,7 @@
 #' `leadsol`
 #' @param  print Choose whether to print the input file ("input"), the full output ("output"), or the selected output.
 #' Default is the latter.
+#' @param temp Solution temperature in degrees C (default 25).
 #' @param ... Arguments passed on to `tidyphreeqc::phr_input_section()` as solution phase
 #' components. Concentrations should be expressed in mmol/kgw.
 #'
@@ -56,6 +57,7 @@ eq_sol_fixed <- function(
   buffer = "NaOH",
   db = pbcu2sol,
   print = NULL,
+  temp = 25,
   ...
 ) {
 
@@ -84,7 +86,7 @@ eq_sol_fixed <- function(
       "C(4)" = if(is.numeric(dic)) dic / chemr::mass("C") else dic,
       "P" = phosphate / chemr::mass("P"),
       "pe" = pe,
-      "temp" = 25,
+      "temp" = temp,
       "redox" = "pe",
       "units" = "mmol/kgw",
       "density" = 1,
